@@ -1,57 +1,72 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alchemist's Hand — brew 3-card element combos, break Morvane's ward</title>
+<title>Alchemist's Hand — 3-card combos ×3, ward +50%, chain +50%, 140 HP boss duel</title>
 <style>
 *{box-sizing:border-box;margin:0;font-family:Georgia,'Times New Roman',serif}
-body{background:radial-gradient(ellipse at 50% 22%,#3730a3,#0f0a2e 78%);color:#e0e7ff;height:100vh;overflow:hidden}
-#app{max-width:1180px;margin:0 auto;padding:12px 18px;height:100vh;display:flex;flex-direction:column}
-.row{display:flex;align-items:center;gap:14px}
-.face{width:62px;height:62px;border-radius:50%;border:3px solid #a78bfa;display:flex;align-items:center;justify-content:center;font-size:33px;background:#1e1b4b;flex:none}
-.name{font-size:21px;letter-spacing:1px}.sub{color:#c7d2fe;font-size:13px;margin-top:2px}
-.hp{background:#7c2d12;border:2px solid #fdba74;border-radius:50%;width:50px;height:50px;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:19px;color:#fff;flex:none}
-.hpbar{width:210px;height:10px;background:#1e1b4b;border:1px solid #a78bfa;border-radius:6px;overflow:hidden;margin-top:5px}
+body{background:radial-gradient(ellipse at 50% 20%,#4338ca,#0b0626 78%);color:#e0e7ff;height:100vh;overflow:hidden}
+body.enraged{background:radial-gradient(ellipse at 50% 12%,#7f1d1d,#160512 78%)}
+#app{max-width:1220px;margin:0 auto;padding:10px 16px;height:100vh;display:flex;flex-direction:column}
+.row{display:flex;align-items:center;gap:13px}
+.face{width:60px;height:60px;border-radius:50%;border:3px solid #a78bfa;display:flex;align-items:center;justify-content:center;font-size:32px;background:#1e1b4b;flex:none}
+.name{font-size:22px;letter-spacing:1px;font-weight:bold}
+.sub{color:#c7d2fe;font-size:13px;margin-top:2px}
+.hp{background:#991b1b;border:3px solid #fca5a5;border-radius:14px;padding:2px 14px;font-weight:bold;font-size:36px;color:#fff;flex:none;line-height:1.15;min-width:104px;text-align:center}
+.hp small{font-size:15px;letter-spacing:2px}
+.hpbar{width:230px;height:12px;background:#1e1b4b;border:1px solid #a78bfa;border-radius:6px;overflow:hidden;margin-top:5px}
 .hpbar i{display:block;height:100%;background:linear-gradient(90deg,#f97316,#facc15);transition:width .4s}
-#ward{margin-left:auto;text-align:center;background:#1e1b4b;border:2px solid #a78bfa;border-radius:12px;padding:5px 16px;font-size:12px;letter-spacing:1px}
-#ward b{display:block;font-size:19px;letter-spacing:0}
-#cauldron{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:0}
-#pot{font-size:96px;line-height:1;filter:drop-shadow(0 0 28px #7c3aed)}
-#combo{display:flex;gap:10px;min-height:118px;align-items:center}
-#brew{font-size:19px;color:#ddd6fe;text-align:center;min-height:26px}
-#brew b{color:#facc15}
-.card{width:98px;height:136px;border-radius:10px;border:2px solid #a78bfa;padding:6px;position:relative;cursor:pointer;transition:transform .15s;flex:none;color:#fff}
+#phase{display:none;background:#dc2626;color:#fff;border:2px solid #fecaca;border-radius:8px;padding:2px 10px;font-size:15px;font-weight:bold;letter-spacing:1px}
+.box{margin-left:auto;text-align:center;background:#1e1b4b;border:2px solid #a78bfa;border-radius:12px;padding:4px 16px;font-size:12px;letter-spacing:1px;flex:none}
+.box b{display:block;font-size:21px;letter-spacing:0}
+#chainbox{border-color:#4ade80;background:#052e16}
+#chainbox b{color:#86efac}
+#cauldron{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:0}
+#pot{font-size:74px;line-height:1;filter:drop-shadow(0 0 26px #7c3aed)}
+#combo{display:flex;gap:10px;min-height:124px;align-items:center}
+#brew{font-size:25px;color:#fff;text-align:center;background:rgba(30,27,75,.92);border:2px solid #facc15;border-radius:999px;padding:7px 26px;min-height:48px}
+#brew b{color:#facc15;font-size:30px}
+.card{width:102px;height:140px;border-radius:11px;border:2px solid #a78bfa;padding:6px;position:relative;cursor:pointer;transition:transform .15s;flex:none;color:#fff}
 .card:hover{transform:translateY(-10px)}
-.card .art{font-size:40px;text-align:center;line-height:58px}
-.card .nm{font-size:12.5px;text-align:center;font-weight:bold;line-height:1.15}
-.card .el{font-size:11px;text-align:center;opacity:.92;letter-spacing:1px}
-.pow{position:absolute;top:-8px;right:-8px;background:#f59e0b;border:2px solid #fde68a;color:#451a03;border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-weight:bold;z-index:2}
-.fire{background:linear-gradient(180deg,#9a3412,#431407)}.water{background:linear-gradient(180deg,#155e75,#082f49)}
-.earth{background:linear-gradient(180deg,#3f6212,#1a2e05)}.air{background:linear-gradient(180deg,#6d28d9,#2e1065)}
-.sel{outline:3px solid #4ade80;transform:translateY(-12px)}
-#hand{display:flex;gap:11px;justify-content:center;padding:12px 0 4px}
-button{background:#6d28d9;color:#fff;border:2px solid #c4b5fd;border-radius:10px;padding:10px 20px;font-size:16px;cursor:pointer;font-family:Georgia}
+.card .art{font-size:42px;text-align:center;line-height:60px}
+.card .nm{font-size:13px;text-align:center;font-weight:bold;line-height:1.15}
+.card .el{font-size:11.5px;text-align:center;opacity:.95;letter-spacing:1px;margin-top:2px}
+.card.rare{border:3px solid #facc15;box-shadow:0 0 14px rgba(250,204,21,.55)}
+.card .rare-tag{position:absolute;top:4px;left:7px;color:#facc15;font-size:14px}
+.pow{position:absolute;top:-10px;right:-10px;background:#f59e0b;border:2px solid #fde68a;color:#451a03;border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:19px;z-index:2}
+.fire{background:linear-gradient(180deg,#b91c1c,#431407)}.water{background:linear-gradient(180deg,#0369a1,#082f49)}
+.earth{background:linear-gradient(180deg,#4d7c0f,#1a2e05)}.air{background:linear-gradient(180deg,#7c3aed,#2e1065)}
+.sel{outline:4px solid #4ade80;transform:translateY(-12px)}
+#hand{display:flex;gap:11px;justify-content:center;padding:12px 0 2px}
+button{background:#6d28d9;color:#fff;border:2px solid #c4b5fd;border-radius:10px;padding:11px 20px;font-size:17px;cursor:pointer;font-family:Georgia;font-weight:bold}
 button:disabled{filter:grayscale(.8) brightness(.6);cursor:default}
-.back{width:50px;height:70px;border-radius:8px;border:2px solid #a78bfa;background:repeating-linear-gradient(45deg,#4c1d95,#4c1d95 6px,#2e1065 6px,#2e1065 12px)}
-.overlay{position:fixed;inset:0;background:rgba(8,4,30,.88);display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;z-index:5;text-align:center;padding:20px}
-.overlay h1{font-size:58px;color:#c4b5fd}
-.overlay p{font-size:18px;color:#ddd6fe;max-width:640px;line-height:1.55}
+#brewbtn{background:#b45309;border-color:#fde68a;font-size:19px}
+.back{width:46px;height:64px;border-radius:8px;border:2px solid #a78bfa;background:repeating-linear-gradient(45deg,#4c1d95,#4c1d95 6px,#2e1065 6px,#2e1065 12px)}
+.overlay{position:fixed;inset:0;background:rgba(8,4,30,.9);display:none;align-items:center;justify-content:center;flex-direction:column;gap:15px;z-index:5;text-align:center;padding:20px}
+.overlay h1{font-size:62px;color:#c4b5fd}
+.overlay p{font-size:18px;color:#ddd6fe;max-width:700px;line-height:1.55}
+.tiles{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.tile{background:#1e1b4b;border:2px solid #a78bfa;border-radius:14px;padding:12px 18px;min-width:158px}
+.tile b{display:block;font-size:32px;color:#facc15}
+.tile span{font-size:14px;color:#ddd6fe}
+.stats{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 .keys{color:#a5b4fc;font-size:14px}
 </style></head><body>
 <div id="app">
  <div class="row"><div class="face">🧙</div>
-  <div><div class="name">MORVANE THE BREWER</div><div class="sub" id="einfo"></div>
-  <div class="hpbar"><i id="ehpbar"></i></div></div>
-  <div class="hp" id="ehp">50</div>
-  <div id="ebacks" style="display:flex;gap:5px;margin-left:14px"></div>
-  <div id="ward">MORVANE'S WARD<b id="wardel"></b><span id="wardhint"></span></div>
+  <div><div class="name">MORVANE THE BREWER <span id="phase">🔥 ENRAGED +5</span></div>
+  <div class="sub" id="einfo"></div><div class="hpbar"><i id="ehpbar"></i></div></div>
+  <div class="hp"><span id="ehp">140</span> <small>HP</small></div>
+  <div id="ebacks" style="display:flex;gap:5px;margin-left:8px"></div>
+  <div class="box" id="ward">MORVANE'S WARD<b id="wardel"></b><span id="wardhint"></span></div>
  </div>
  <div id="cauldron"><div id="pot">⚗️</div><div id="combo"></div><div id="brew"></div></div>
  <div class="row"><div class="face">🧪</div>
   <div><div class="name">YOU, JOURNEYMAN ALCHEMIST</div>
-  <div class="sub">Pick up to 3 cards of ONE element — combo power × cards = damage. Pairs ×2, triples ×3, break the ward for +50%!</div>
+  <div class="sub">Brew 1–3 cards of ONE element: power × cards. Rotate elements to build the chain!</div>
   <div class="hpbar"><i id="phpbar"></i></div></div>
-  <div class="hp" id="php">50</div>
-  <div style="margin-left:auto;display:flex;gap:10px">
+  <div class="hp"><span id="php">60</span> <small>HP</small></div>
+  <div class="box" id="chainbox">CHAIN<b id="chainel">×1 · +0%</b><span id="chainhint">rotate element: +25%</span></div>
+  <div style="display:flex;gap:10px">
    <button id="discard">DISCARD &amp; DRAW</button><button id="brewbtn">BREW! 💥</button>
   </div>
  </div>
@@ -59,17 +74,22 @@ button:disabled{filter:grayscale(.8) brightness(.6);cursor:default}
 </div>
 <div class="overlay" id="title">
  <h1>⚗️ ALCHEMIST'S HAND</h1>
- <p>Morvane the Brewer guards the Philosopher's Recipe. Brew combos of
- <b>up to 3 ingredient cards of one element</b>: damage = total power × cards,
- so a triple hits <b>three times</b> its power. Each turn Morvane raises a
- <b>ward</b> — brew the element that beats it (🔥&gt;🌿&gt;🌪️&gt;💧&gt;🔥) for
- <b>+50% damage</b>. First cauldron to 0 HP cracks. You both start at 50 —
- Morvane brews pairs at most, but you alone can break his ward.</p>
+ <p>Morvane the Brewer guards the Philosopher's Recipe. Brew <b>1–3 cards
+ of one element</b> — then rotate elements, break his ward, and land a
+ perfect staircase before his cauldron cracks yours.
+ <b>Morvane has 140 HP, you have 60</b> — your multipliers are the equaliser.</p>
+ <div class="tiles">
+  <div class="tile"><b>×3</b><span>TRIPLE COMBO<br>power × cards brewed</span></div>
+  <div class="tile"><b>+50%</b><span>WARD BREAK<br>🔥&gt;🌿&gt;🌪️&gt;💧&gt;🔥</span></div>
+  <div class="tile"><b>+25%</b><span>CHAIN ROTATION<br>per level, max +50%</span></div>
+  <div class="tile"><b>+10</b><span>PERFECT BREW<br>staircase triple 5-4-3</span></div>
+ </div>
  <button id="start">START BREWING</button>
- <div class="keys">Click cards or press 1–7 · Enter = brew · D = discard &amp; draw · M = mute · R = restart</div>
+ <div class="keys">Click cards or press 1–7 · Enter = brew · D = discard &amp; draw (breaks chain) · M = mute · R = restart · Morvane enrages at 35 HP (+5)</div>
 </div>
 <div class="overlay" id="end">
  <h1 id="etitle"></h1><p id="esub"></p>
+ <div class="stats" id="estats"></div>
  <button onclick="location.reload()">BREW AGAIN</button>
 </div>
 <script type="module" src="src/main.js"></script>
