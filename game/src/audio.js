@@ -20,6 +20,7 @@ export const sfx = {
   brew: big => { tone(big ? 90 : 140, 0.5, 'sawtooth', 0.16, -60); tone(660, 0.3, 'triangle', 0.1, 440); },
   hurt: () => tone(200, 0.35, 'square', 0.09, -110),
   ward: () => { tone(880, 0.18, 'triangle', 0.1); setTimeout(() => tone(1320, 0.22, 'triangle', 0.1), 90); },
+  perfect: () => [784, 988, 1175, 1568].forEach((f, i) => setTimeout(() => tone(f, 0.24, 'triangle', 0.11), i * 80)),
   win: () => [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => tone(f, 0.32, 'triangle', 0.12), i * 130)),
   lose: () => [392, 330, 262, 196].forEach((f, i) => setTimeout(() => tone(f, 0.36, 'triangle', 0.11), i * 160)),
   toggleMute: () => (muted = !muted),
